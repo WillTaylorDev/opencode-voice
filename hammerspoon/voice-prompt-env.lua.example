@@ -1,0 +1,19 @@
+-- opencode-voice config.
+-- No secrets here. opencode handles its own auth.
+-- Edit, then reload Hammerspoon (menu bar -> Reload Config).
+
+return {
+  -- Where opencode runs and where logs land.
+  -- Change this to a real project dir if you want voice prompts to operate on it.
+  OPENCODE_DIR  = os.getenv("HOME") .. "/voice-prompts",
+  OPENCODE_BIN  = os.getenv("HOME") .. "/.opencode/bin/opencode",
+
+  -- Optional: pin a specific opencode model for voice-driven runs.
+  -- Leave blank to use opencode's configured default.
+  -- Examples: "anthropic/claude-haiku-4-5", "anthropic/claude-sonnet-4-5"
+  -- OPENCODE_MODEL = "anthropic/claude-haiku-4-5",
+
+  -- Whisper model path. Default points to large-v3-turbo-q5_0 (better quality).
+  -- Override with ggml-small.en.bin for ~2x faster but slightly less accurate.
+  -- WHISPER_MODEL = os.getenv("HOME") .. "/.local/share/whisper-cpp/ggml-small.en.bin",
+}
